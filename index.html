@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童算术闯关游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 粒子容器 -->
+    <div id="particles-container"></div>
+    
+    <!-- 欢迎页 -->
+    <div id="welcome-page" class="page active">
+        <div class="welcome-content">
+            <h1 class="game-title">🎮 算术大冒险 🎮</h1>
+            <p class="subtitle">快乐学习，开心闯关！</p>
+            <button class="btn-primary pulse" onclick="game.goToPage('character-select')">
+                开始游戏 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- 角色选择页 -->
+    <div id="character-select-page" class="page">
+        <div class="page-content">
+            <h2 class="page-title">选择你的角色</h2>
+            <div class="character-grid">
+                <div class="character-card" onclick="game.selectCharacter('boy', event)">
+                    <div class="character-avatar">👦</div>
+                    <p class="character-name">小明</p>
+                </div>
+                <div class="character-card" onclick="game.selectCharacter('girl', event)">
+                    <div class="character-avatar">👧</div>
+                    <p class="character-name">小红</p>
+                </div>
+                <div class="character-card" onclick="game.selectCharacter('cat', event)">
+                    <div class="character-avatar">🐱</div>
+                    <p class="character-name">喵喵</p>
+                </div>
+                <div class="character-card" onclick="game.selectCharacter('dog', event)">
+                    <div class="character-avatar">🐶</div>
+                    <p class="character-name">汪汪</p>
+                </div>
+                <div class="character-card" onclick="game.selectCharacter('panda', event)">
+                    <div class="character-avatar">🐼</div>
+                    <p class="character-name">熊熊</p>
+                </div>
+                <div class="character-card" onclick="game.selectCharacter('rabbit', event)">
+                    <div class="character-avatar">🐰</div>
+                    <p class="character-name">兔兔</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 年龄输入页 -->
+    <div id="age-input-page" class="page">
+        <div class="page-content">
+            <h2 class="page-title">你今年几岁啦？</h2>
+            <div class="age-input-container">
+                <input type="number" id="age-input" class="age-input" min="4" max="10" placeholder="输入年龄">
+                <p class="age-hint">（4-10岁）</p>
+            </div>
+            <button class="btn-primary" onclick="game.submitAge()">
+                确定 ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- 难度选择页 -->
+    <div id="difficulty-page" class="page">
+        <div class="page-content">
+            <h2 class="page-title">选择难度和题型</h2>
+            
+            <div class="difficulty-section">
+                <h3 class="section-title">难度：</h3>
+                <div class="option-grid">
+                    <button class="option-btn" data-difficulty="easy" onclick="game.selectDifficulty('easy', event)">
+                        <span class="option-icon">🌟</span>
+                        <span class="option-text">简单</span>
+                        <span class="option-desc">10以内</span>
+                    </button>
+                    <button class="option-btn" data-difficulty="medium" onclick="game.selectDifficulty('medium', event)">
+                        <span class="option-icon">⭐</span>
+                        <span class="option-text">中等</span>
+                        <span class="option-desc">20以内</span>
+                    </button>
+                    <button class="option-btn" data-difficulty="hard" onclick="game.selectDifficulty('hard', event)">
+                        <span class="option-icon">🌠</span>
+                        <span class="option-text">困难</span>
+                        <span class="option-desc">100以内</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="difficulty-section">
+                <h3 class="section-title">题型：</h3>
+                <div class="option-grid">
+                    <button class="option-btn" data-type="random" onclick="game.selectType('random', event)">
+                        <span class="option-icon">🎲</span>
+                        <span class="option-text">随机</span>
+                    </button>
+                    <button class="option-btn" data-type="add" onclick="game.selectType('add', event)">
+                        <span class="option-icon">➕</span>
+                        <span class="option-text">加法</span>
+                    </button>
+                    <button class="option-btn" data-type="subtract" onclick="game.selectType('subtract', event)">
+                        <span class="option-icon">➖</span>
+                        <span class="option-text">减法</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="start-level-btn" onclick="game.startLevel()" disabled>
+                开始闯关 🎯
+            </button>
+        </div>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="game-page" class="page">
+        <div class="game-header">
+            <div class="header-item">
+                <span class="header-label">第</span>
+                <span class="header-value" id="level-display">1</span>
+                <span class="header-label">关</span>
+            </div>
+            <div class="header-item">
+                <span class="header-value" id="question-progress">1/20</span>
+            </div>
+            <div class="header-item">
+                <span class="header-label">💰</span>
+                <span class="header-value" id="coins-display">0</span>
+            </div>
+        </div>
+
+        <div class="game-content">
+            <div class="character-display">
+                <span id="game-character">👦</span>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text">
+                    <span id="num1">3</span>
+                    <span id="operator">+</span>
+                    <span id="num2">5</span>
+                    <span>=</span>
+                    <span class="question-mark">?</span>
+                </div>
+            </div>
+
+            <div class="answer-container">
+                <input type="number" id="answer-input" class="answer-input" placeholder="输入答案">
+                <p id="error-hint" class="error-hint">❌ 答错了，再试一次！</p>
+            </div>
+
+            <button class="btn-primary btn-submit" onclick="game.submitAnswer()">
+                提交答案 ✅
+            </button>
+        </div>
+    </div>
+
+    <!-- 结算页 -->
+    <div id="result-page" class="page">
+        <div class="result-content">
+            <h2 class="result-title">🎉 恭喜通关！🎉</h2>
+            
+            <div class="result-stats">
+                <div class="stat-item">
+                    <span class="stat-label">获得金币</span>
+                    <span class="stat-value" id="earned-coins">+10 💰</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">正确率</span>
+                    <span class="stat-value" id="accuracy">100%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">连续答对</span>
+                    <span class="stat-value" id="streak">20 题</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">总用时</span>
+                    <span class="stat-value" id="total-time">2:30</span>
+                </div>
+            </div>
+
+            <div class="result-buttons">
+                <button class="btn-primary" onclick="game.nextLevel()">
+                    继续下一关 🚀
+                </button>
+                <button class="btn-secondary" onclick="game.backToMenu()">
+                    返回菜单 🏠
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="particles.js"></script>
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+
